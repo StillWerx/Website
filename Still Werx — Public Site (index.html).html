@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Werx Film Photography</title>
+<meta name="description" content="Still Werx Film Photography — portrait sessions shot on film and fine art prints.">
+<!--
+  ============================================================
+  STILL WERX FILM PHOTOGRAPHY — PUBLIC SITE
+  ============================================================
+  This file is meant to be deployed. It contains NO editor, NO
+  login, and NO password.
+
+  CONTENT comes from, in order:
+    1. content.json in this same folder, if it exists
+    2. the CONTENT object below
+
+  PHOTOS live in a photos/ folder next to this file:
+    <img src="photos/portrait-01.jpg">
+  FONTS live in a fonts/ folder next to this file and are declared
+  through the font list in CONTENT.fonts.
+
+  Editing is done in admin.html (kept PRIVATE — do not deploy it
+  unless it is behind a login gate such as Cloudflare Access).
+  ============================================================
+-->
+<style>
+  :root{
+    --paper:#faf9f6; --paper-2:#f2f0ea; --ink:#17160f; --ink-soft:#55534a;
+    --line:#ddd9cf; --accent:#8a5a3b; --solid:#17160f; --solid-fg:#faf9f6;
+    --bar:#faf9f6; --wm:#ffffff;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --font-heading:var(--serif); --font-eyebrow:var(--sans); --font-body:var(--sans);
+    --font-nav:var(--sans); --font-caption:var(--sans);
+    --max:1180px; --pad:clamp(1.25rem,4vw,2.5rem);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block;-webkit-user-drag:none;user-drag:none;pointer-events:none;user-select:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{font-family:var(--font-eyebrow);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin:0}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+  h1,h2,h3{font-family:var(--font-heading)}
+
+  header{position:sticky;top:0;z-index:50;background:var(--bar);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:68px}
+  .brand{display:flex;align-items:baseline;gap:.55rem;white-space:nowrap}
+  .brand strong{font-family:var(--font-heading);font-weight:600;font-size:1.12rem;letter-spacing:.01em}
+  .brand span{font-family:var(--font-eyebrow);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .nav-links{display:flex;gap:1.9rem;align-items:center;font-family:var(--font-nav)}
+  .nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding:.35rem 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+  .nav-links a:hover{color:var(--ink);border-color:var(--ink)}
+  .nav-links a.cta{color:var(--ink);border:1px solid var(--ink);padding:.6rem 1.15rem;border-radius:999px;letter-spacing:.1em}
+  .nav-links a.cta:hover{background:var(--solid);color:var(--solid-fg)}
+  .menu-btn{display:none;width:42px;height:42px;place-items:center;border:1px solid var(--line);border-radius:50%}
+  .menu-btn span{display:block;width:17px;height:1.5px;background:var(--ink);position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--ink)}
+  .menu-btn span::before{top:-5px} .menu-btn span::after{top:5px}
+
+  .hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+  .hero h1{font-weight:500;font-size:clamp(2.4rem,6.2vw,4.4rem);line-height:1.02;letter-spacing:-.02em;margin:1rem 0 1.4rem}
+  .hero p{max-width:46ch;color:var(--ink-soft);font-size:1.02rem;margin:0 0 2rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem}
+  .btn{display:inline-block;font-family:var(--font-nav);padding:.95rem 1.6rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;transition:.2s;border:1px solid var(--ink)}
+  .btn-solid{background:var(--solid);color:var(--solid-fg)}
+  .btn-solid:hover{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--solid);color:var(--solid-fg)}
+
+  .plate{position:relative;overflow:hidden;background:var(--paper-2);border-radius:2px;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .plate.empty::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 15%,hsl(var(--h,35) 22% 78%) 0%,transparent 55%),radial-gradient(100% 100% at 85% 90%,hsl(calc(var(--h,35) + 25) 16% 34%) 0%,transparent 60%),linear-gradient(160deg,hsl(var(--h,35) 14% 70%),hsl(calc(var(--h,35) + 40) 12% 24%))}
+  .plate::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .plate .tag{position:absolute;z-index:4;left:.75rem;bottom:.7rem;font-family:var(--font-caption);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wm);background:rgba(0,0,0,.34);padding:.3rem .55rem;border-radius:2px;backdrop-filter:blur(4px)}
+  .plate .wm{position:absolute;z-index:5;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--font-heading);font-size:clamp(.9rem,2vw,1.4rem);letter-spacing:.35em;color:var(--wm);opacity:.55;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.45);transform:rotate(-18deg)}
+  .plate.portrait{aspect-ratio:4/5} .plate.landscape{aspect-ratio:3/2}
+  .plate.square{aspect-ratio:1/1} .plate.wide{aspect-ratio:16/9}
+
+  section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:2.4rem;flex-wrap:wrap}
+  .sec-head h2{font-weight:500;font-size:clamp(1.75rem,3.4vw,2.6rem);letter-spacing:-.015em;line-height:1.1;margin:.5rem 0 0}
+  .sec-head p{margin:0;color:var(--ink-soft);max-width:38ch;font-size:.95rem}
+
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+  .filters button{font-family:var(--font-nav);padding:.5rem 1.05rem;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);transition:.18s}
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--solid);border-color:var(--solid);color:var(--solid-fg)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.9rem,2vw,1.5rem)}
+  .shot{cursor:zoom-in}
+  .shot .plate{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover .plate{transform:scale(1.015)}
+  .shot figcaption{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-caption);font-size:.76rem;color:var(--ink-soft);margin-top:.65rem;letter-spacing:.02em}
+  .shot figcaption b{font-weight:600;color:var(--ink)}
+  .shot.tall{grid-row:span 2} .shot.tall .plate{aspect-ratio:4/5}
+  .shot.wide{grid-column:span 2} .shot.wide .plate{aspect-ratio:16/9}
+  .shot.hidden{display:none}
+
+  .services{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+  .service{border-top:1px solid var(--ink);padding-top:1.2rem}
+  .service .num{font-family:var(--font-heading);font-size:.9rem;color:var(--ink-soft)}
+  .service h3{font-weight:500;font-size:1.3rem;margin:.4rem 0 .6rem}
+  .service p{color:var(--ink-soft);font-size:.92rem;margin:0 0 1rem}
+  .service .meta{font-family:var(--font-caption);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .service .sprice{font-family:var(--font-heading);font-size:1.15rem;margin-top:.4rem}
+
+  .print-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2rem)}
+  .print{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+  .print .plate{border-radius:0}
+  .print-body{padding:1.25rem 1.25rem 1.4rem;display:flex;flex-direction:column;flex:1}
+  .print-body h3{font-weight:500;font-size:1.18rem;margin:0 0 .3rem}
+  .print-body .spec{font-family:var(--font-caption);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.9rem}
+  .print-body p{color:var(--ink-soft);font-size:.88rem;margin:0 0 1.1rem}
+  .price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .price{font-family:var(--font-heading);font-size:1.35rem}
+  .buy{font-family:var(--font-nav);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;padding:.62rem 1.05rem;border:1px solid var(--ink);border-radius:999px;transition:.18s}
+  .buy:hover{background:var(--solid);color:var(--solid-fg)}
+  .note{margin-top:1.4rem;font-size:.78rem;color:var(--ink-soft)}
+
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+  .about-grid p{color:var(--ink-soft);margin:0 0 1.1rem}
+  .about-grid p:first-of-type{color:var(--ink);font-size:1.06rem}
+  .about-grid h2{font-weight:500;font-size:clamp(1.75rem,3.4vw,2.5rem);letter-spacing:-.015em;line-height:1.12;margin:.6rem 0 1.4rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
+  .stats dt{font-family:var(--font-heading);font-size:1.9rem;line-height:1}
+  .stats dd{margin:.4rem 0 0;font-family:var(--font-caption);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+  .contact{background:var(--paper-2);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+  .contact h2{font-weight:500;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.7rem 0 1.2rem}
+  .contact p{color:var(--ink-soft);max-width:38ch;margin:0 0 1.6rem}
+  .contact .detail{font-size:.86rem;margin:0 0 .5rem}
+  .contact .detail b{display:block;font-family:var(--font-caption);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:.15rem}
+  .closed-banner{border:1px solid var(--ink);padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.88rem;max-width:44ch}
+  .closed-banner b{display:block;font-family:var(--font-caption);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+  form{display:grid;gap:1.1rem}
+  .field{display:grid;gap:.45rem}
+  label{font-family:var(--font-caption);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  input,select,textarea{font-family:var(--font-body);font-size:.95rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:.65rem 0;border-radius:0;transition:border-color .18s;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+  textarea{resize:vertical;min-height:110px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .submit{justify-self:start;margin-top:.4rem;font-family:var(--font-nav);padding:.95rem 1.8rem;border-radius:999px;background:var(--solid);color:var(--solid-fg);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s;border:1px solid var(--solid)}
+  .submit:hover{background:transparent;color:var(--ink)}
+  .form-note{font-size:.76rem;color:var(--ink-soft);margin:0}
+
+  footer{padding:2.5rem 0;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .foot p{margin:0;font-size:.78rem;color:var(--ink-soft)}
+  .socials{display:flex;gap:1.4rem;align-items:center}
+  .socials a{font-family:var(--font-nav);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid transparent}
+  .socials a:hover{color:var(--ink);border-color:var(--ink)}
+
+  .lightbox{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:rgba(15,14,10,.94);padding:clamp(1rem,4vw,3rem)}
+  .lightbox.open{display:grid}
+  .lightbox-inner{max-width:900px;width:100%}
+  .lightbox .plate{aspect-ratio:3/2;max-height:70vh}
+  .lightbox-cap{display:flex;justify-content:space-between;gap:1rem;color:var(--solid-fg);margin-top:1rem;font-family:var(--font-caption);font-size:.82rem;flex-wrap:wrap}
+  .lightbox-cap span:last-child{opacity:.65}
+  .lb-close{position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:1.1rem;display:grid;place-items:center}
+  .lb-close:hover{background:rgba(255,255,255,.12)}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-plate{max-width:420px;margin:0 auto}
+    .service-grid,.print-grid{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .shot.wide{grid-column:span 2}
+    .shot.tall{grid-row:span 1}
+  }
+  @media (max-width:720px){
+    .menu-btn{display:grid}
+    .nav-links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bar);border-bottom:1px solid var(--line);padding:.5rem var(--pad) 1.2rem;display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.85rem 0;border-bottom:1px solid var(--line)}
+    .nav-links a.cta{text-align:center;margin-top:1rem;border-bottom:1px solid var(--ink)}
+  }
+  @media (max-width:560px){
+    .gallery{grid-template-columns:1fr}
+    .shot.wide{grid-column:span 1}
+    .form-row{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><strong id="brandName">Still Werx</strong><span id="brandTag">Film Photography</span></a>
+    <nav class="nav-links" id="navLinks"></nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot">
+    <p id="footCopy"></p>
+    <div class="socials" id="footLinks"></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photograph">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <div class="lightbox-inner">
+    <div class="plate" id="lbPlate"><span class="tag" id="lbTag">Frame</span></div>
+    <div class="lightbox-cap"><span id="lbTitle"></span><span id="lbMeta"></span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     CONTENT
+     Replaced by content.json when it is available. Edit this in
+     admin.html and export, rather than editing by hand.
+     ============================================================ */
+  var CONTENT = {
+    brand:{ name:"Still Werx", tagline:"Film Photography" },
+    hero:{
+      eyebrow:"Portrait Photography on Film",
+      title:"Honest portraits, shot on film.",
+      body:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      primary:{ label:"View the Work", href:"#work" },
+      secondary:{ label:"Book a Portrait Session", href:"#contact" },
+      image:"", watermark:true
+    },
+    booking:{
+      accepting:true,
+      notice:"Now booking portrait sessions. Limited sittings each month.",
+      closedTitle:"Sessions are currently full",
+      closedText:"I'm not taking new bookings right now. Join the list below and I'll be in touch when dates open."
+    },
+    visibility:{ work:true, services:true, prints:true, about:true, contact:true },
+    order:["work","services","prints","about","contact"],
+    nav:[
+      { label:"Work", href:"#work" },
+      { label:"Sessions", href:"#services" },
+      { label:"Prints", href:"#prints" },
+      { label:"About", href:"#about" },
+      { label:"Book", href:"#contact", cta:true }
+    ],
+    work:{ eyebrow:"Selected Work", title:"Portfolios", intro:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante." },
+    collections:[
+      { id:"c1", name:"Portraits", photos:[
+        { id:"p1", src:"", caption:"Lorem ipsum", meta:"35mm · Portra 400", shape:"portrait" },
+        { id:"p2", src:"", caption:"Dolor sit amet", meta:"35mm · HP5 Plus", shape:"portrait" }
+      ]},
+      { id:"c2", name:"Street", photos:[
+        { id:"p3", src:"", caption:"Adipiscing elit", meta:"35mm · HP5 Plus", shape:"landscape" }
+      ]},
+      { id:"c3", name:"Still Life", photos:[
+        { id:"p4", src:"", caption:"Et dolore magna", meta:"120 · Portra 400", shape:"square" }
+      ]}
+    ],
+    services:{
+      eyebrow:"Sessions",
+      title:"Portrait sessions",
+      intro:"One focus: people. Every session is shot on film and delivered as a set of hand-finished scans.",
+      items:[
+        { title:"Studio Portrait", body:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.", meta:"60 minutes · 1 roll", price:"$250" },
+        { title:"Extended Portrait", body:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla.", meta:"2 hours · 2 rolls", price:"$450" },
+        { title:"On-Location Portrait", body:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus.", meta:"90 minutes · 2 rolls", price:"$350" }
+      ]
+    },
+    prints:{
+      eyebrow:"The Print Shop",
+      title:"Fine art prints",
+      intro:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hand-printed from the original negatives.",
+      note:"Each print is numbered and signed. Allow two to three weeks for dispatch.",
+      items:[
+        { id:"pr1", name:"Lorem Ipsum No. 1", spec:"8 × 10 in · Archival pigment", desc:"Lorem ipsum dolor sit amet, consectetur adipiscing elit.", price:"$45", img:"", shape:"landscape" },
+        { id:"pr2", name:"Dolor Sit No. 2", spec:"12 × 12 in · Archival pigment", desc:"Lorem ipsum dolor sit amet, consectetur adipiscing elit.", price:"$75", img:"", shape:"square" },
+        { id:"pr3", name:"Amet Consectetur No. 3", spec:"16 × 20 in · Archival pigment", desc:"Lorem ipsum dolor sit amet, consectetur adipiscing elit.", price:"$120", img:"", shape:"portrait" }
+      ]
+    },
+    about:{
+      eyebrow:"About",
+      title:"Lorem ipsum dolor sit amet",
+      body1:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      body2:"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      image:"", shape:"portrait",
+      stats:[
+        { value:"00", label:"Years shooting" },
+        { value:"00+", label:"Rolls developed" },
+        { value:"00", label:"Clients served" }
+      ]
+    },
+    contact:{
+      eyebrow:"Enquiries",
+      title:"Let's make something on film.",
+      body:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tell me about your project and I'll be in touch within two working days.",
+      email:"hello@example.com",
+      studio:"000 Lorem Street, Ipsum",
+      hours:"Mon–Fri, 9:00–18:00"
+    },
+    form:{
+      submitLabel:"Send Enquiry",
+      fields:[
+        { label:"Name", type:"text", required:true, options:"", half:true },
+        { label:"Email", type:"email", required:true, options:"", half:true },
+        { label:"Session type", type:"select", required:true, options:"Portrait Session, Extended Portrait Session, Print Purchase", half:false },
+        { label:"Preferred date", type:"date", required:false, options:"", half:true },
+        { label:"Message", type:"textarea", required:true, options:"", half:false }
+      ]
+    },
+    footer:{
+      copyright:"© 2026 Still Werx Film Photography. All rights reserved.",
+      links:[{ label:"Instagram", href:"#" },{ label:"Newsletter", href:"#" }]
+    },
+    colors:{
+      paper:"#faf9f6", paper2:"#f2f0ea", ink:"#17160f", inkSoft:"#55534a",
+      line:"#ddd9cf", accent:"#8a5a3b", solid:"#17160f", solidFg:"#faf9f6",
+      bar:"#faf9f6", wm:"#ffffff"
+    },
+    fonts:[],
+    fontRoles:{ heading:"default-serif", eyebrow:"default-sans", body:"default-sans", nav:"default-sans", caption:"default-sans" }
+  };
+
+  var COLOR_TOKENS = [
+    { key:"paper",   css:"--paper" }, { key:"paper2",  css:"--paper-2" },
+    { key:"ink",     css:"--ink" },   { key:"inkSoft", css:"--ink-soft" },
+    { key:"line",    css:"--line" },  { key:"accent",  css:"--accent" },
+    { key:"solid",   css:"--solid" }, { key:"solidFg", css:"--solid-fg" },
+    { key:"bar",     css:"--bar" },   { key:"wm",      css:"--wm" }
+  ];
+  var FONT_ROLES = [
+    { key:"heading", varName:"--font-heading", fallback:"serif" },
+    { key:"eyebrow", varName:"--font-eyebrow", fallback:"sans-serif" },
+    { key:"body",    varName:"--font-body",    fallback:"sans-serif" },
+    { key:"nav",     varName:"--font-nav",     fallback:"sans-serif" },
+    { key:"caption", varName:"--font-caption", fallback:"sans-serif" }
+  ];
+
+  var data = CONTENT;
+  var currentFilter = "all";
+
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(v){
+    return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function usd(v){
+    var s = String(v==null?"":v).trim();
+    if(!s) return "$0";
+    if(s.charAt(0) === "$") return s;
+    return "$" + s;
+  }
+  function hexOk(v){ return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(v||"").trim()); }
+
+  /* ---------- colors & fonts ---------- */
+  function applyColors(){
+    var root = document.documentElement, c = data.colors || {};
+    COLOR_TOKENS.forEach(function(t){
+      var v = c[t.key];
+      if(hexOk(v)) root.style.setProperty(t.css, String(v).trim());
+    });
+  }
+  function fontCssValue(val, fallback){
+    if(!val || val === "default-serif") return "var(--serif), " + fallback;
+    if(val === "default-sans") return "var(--sans), " + fallback;
+    if(val.indexOf("font:") === 0){
+      var id = val.slice(5);
+      var f = (data.fonts || []).filter(function(x){ return x.id === id; })[0];
+      if(f) return '"SW_' + f.id + '", ' + fallback;
+    }
+    return fallback;
+  }
+  function applyFonts(){
+    var root = document.documentElement;
+    var style = document.getElementById("swFontStyles");
+    if(!style){ style = document.createElement("style"); style.id = "swFontStyles"; document.head.appendChild(style); }
+    style.textContent = (data.fonts || []).filter(function(f){ return f.path; }).map(function(f){
+      return '@font-face{font-family:"SW_' + f.id + '";src:url("' + f.path + '") format("truetype");font-display:swap;}';
+    }).join("\n");
+    FONT_ROLES.forEach(function(r){
+      root.style.setProperty(r.varName, fontCssValue((data.fontRoles||{})[r.key], r.fallback));
+    });
+  }
+
+  /* ---------- renderers ---------- */
+  function plateHTML(src, shape, tag, opts){
+    opts = opts || {};
+    var cls = "plate " + (shape || "landscape") + (src ? "" : " empty");
+    var html = '<div class="' + cls + '">';
+    if(src) html += '<img src="' + esc(src) + '" alt="' + esc(opts.alt || tag || "Photograph") + '" draggable="false" loading="lazy">';
+    if(opts.watermark) html += '<span class="wm">' + esc(data.brand.name || "Still Werx") + '</span>';
+    if(tag) html += '<span class="tag">' + esc(tag) + '</span>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderNav(){
+    $("#navLinks").innerHTML = data.nav.map(function(item){
+      var href = item.href || "#";
+      if(href.charAt(0) === "#"){
+        var id = href.slice(1);
+        if(id && id !== "top" && data.visibility.hasOwnProperty(id) && !data.visibility[id]) return "";
+      }
+      return '<a href="' + esc(href) + '"' + (item.cta ? ' class="cta"' : "") + '>' + esc(item.label) + '</a>';
+    }).join("");
+  }
+
+  function renderHero(){
+    var h = '<section class="hero" id="top"><div class="wrap hero-grid"><div>';
+    h += '<p class="eyebrow">' + esc(data.hero.eyebrow) + '</p>';
+    h += '<h1>' + esc(data.hero.title) + '</h1>';
+    h += '<p>' + esc(data.hero.body) + '</p><div class="hero-actions">';
+    if(data.hero.primary.label) h += '<a class="btn btn-solid" href="' + esc(data.hero.primary.href) + '">' + esc(data.hero.primary.label) + '</a>';
+    if(data.hero.secondary.label) h += '<a class="btn btn-ghost" href="' + esc(data.hero.secondary.href) + '">' + esc(data.hero.secondary.label) + '</a>';
+    h += '</div></div><div class="hero-plate">';
+    h += plateHTML(data.hero.image, "portrait", "Hero image", { watermark:data.hero.watermark, alt:"Hero portrait" });
+    h += '</div></div></section><div class="wrap"><hr class="rule"></div>';
+    return h;
+  }
+
+  function renderWork(){
+    var h = '<section id="work"><div class="wrap">';
+    h += '<div class="sec-head"><div><p class="eyebrow">' + esc(data.work.eyebrow) + '</p><h2>' + esc(data.work.title) + '</h2></div><p>' + esc(data.work.intro) + '</p></div>';
+    var withPhotos = (data.collections || []).filter(function(c){ return c.photos && c.photos.length; });
+    if(withPhotos.length > 1){
+      h += '<div class="filters" role="group" aria-label="Filter photographs">';
+      h += '<button data-filter="all" aria-pressed="' + (currentFilter === "all") + '">All</button>';
+      withPhotos.forEach(function(c){
+        h += '<button data-filter="' + esc(c.id) + '" aria-pressed="' + (currentFilter === c.id) + '">' + esc(c.name) + '</button>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="gallery" id="gallery">';
+    (data.collections || []).forEach(function(c){
+      (c.photos || []).forEach(function(p){
+        var hidden = currentFilter !== "all" && currentFilter !== c.id;
+        var shapeCls = p.shape === "portrait" ? "tall" : (p.shape === "wide" ? "wide" : "");
+        h += '<figure class="shot ' + shapeCls + (hidden ? " hidden" : "") + '" data-cat="' + esc(c.id) + '" tabindex="0" role="button">';
+        h += plateHTML(p.src, p.shape === "wide" ? "wide" : (p.shape || "landscape"), "", { watermark:true, alt:p.caption });
+        h += '<figcaption><b>' + esc(p.caption) + '</b><span>' + esc(p.meta) + '</span></figcaption></figure>';
+      });
+    });
+    h += '</div></div></section>';
+    return h;
+  }
+
+  function renderServices(){
+    var h = '<section class="services" id="services"><div class="wrap">';
+    h += '<div class="sec-head"><div><p class="eyebrow">' + esc(data.services.eyebrow) + '</p><h2>' + esc(data.services.title) + '</h2></div><p>' + esc(data.services.intro) + '</p></div>';
+    h += '<div class="service-grid">';
+    data.services.items.forEach(function(it, i){
+      h += '<article class="service"><div class="num">0' + (i+1) + '</div>';
+      h += '<h3>' + esc(it.title) + '</h3><p>' + esc(it.body) + '</p>';
+      h += '<div class="meta">' + esc(it.meta) + '</div>';
+      h += '<div class="sprice">' + esc(usd(it.price)) + '</div></article>';
+    });
+    h += '</div></div></section>';
+    return h;
+  }
+
+  function renderPrints(){
+    var h = '<section id="prints"><div class="wrap">';
+    h += '<div class="sec-head"><div><p class="eyebrow">' + esc(data.prints.eyebrow) + '</p><h2>' + esc(data.prints.title) + '</h2></div><p>' + esc(data.prints.intro) + '</p></div>';
+    h += '<div class="print-grid">';
+    data.prints.items.forEach(function(p){
+      h += '<article class="print">';
+      h += plateHTML(p.img, p.shape || "landscape", "", { watermark:true, alt:p.name });
+      h += '<div class="print-body"><h3>' + esc(p.name) + '</h3>';
+      h += '<div class="spec">' + esc(p.spec) + '</div>';
+      h += '<p>' + esc(p.desc) + '</p>';
+      h += '<div class="price-row"><span class="price">' + esc(usd(p.price)) + '</span>';
+      h += '<button class="buy" data-print="' + esc(p.name) + '" type="button">Buy Print</button></div>';
+      h += '</div></article>';
+    });
+    h += '</div><p class="note">' + esc(data.prints.note) + '</p></div></section>';
+    return h;
+  }
+
+  function renderAbout(){
+    var h = '<section id="about"><div class="wrap about-grid">';
+    h += '<div>' + plateHTML(data.about.image, data.about.shape || "portrait", "Portrait", { watermark:true, alt:"Photographer portrait" }) + '</div>';
+    h += '<div><p class="eyebrow">' + esc(data.about.eyebrow) + '</p><h2>' + esc(data.about.title) + '</h2>';
+    h += '<p>' + esc(data.about.body1) + '</p><p>' + esc(data.about.body2) + '</p><dl class="stats">';
+    data.about.stats.forEach(function(s){
+      h += '<div><dt>' + esc(s.value) + '</dt><dd>' + esc(s.label) + '</dd></div>';
+    });
+    h += '</dl></div></div></section>';
+    return h;
+  }
+
+  function renderContact(){
+    var h = '<section class="contact" id="contact"><div class="wrap contact-grid">';
+    h += '<div><p class="eyebrow">' + esc(data.contact.eyebrow) + '</p><h2>' + esc(data.contact.title) + '</h2>';
+    h += '<p>' + esc(data.contact.body) + '</p>';
+    if(!data.booking.accepting){
+      h += '<div class="closed-banner"><b>' + esc(data.booking.closedTitle) + '</b>' + esc(data.booking.closedText) + '</div>';
+    } else if(data.booking.notice){
+      h += '<div class="closed-banner"><b>Booking status</b>' + esc(data.booking.notice) + '</div>';
+    }
+    h += '<p class="detail"><b>Email</b> ' + esc(data.contact.email) + '</p>';
+    h += '<p class="detail"><b>Studio</b> ' + esc(data.contact.studio) + '</p>';
+    h += '<p class="detail"><b>Hours</b> ' + esc(data.contact.hours) + '</p>';
+    h += '</div><form id="contactForm" novalidate>';
+    h += buildFormHTML();
+    h += '<button class="submit" type="submit">' + esc(data.form.submitLabel) + '</button>';
+    h += '<p class="form-note" id="formNote">This form opens your email app with the message ready to send.</p>';
+    h += '</form></div></section>';
+    return h;
+  }
+
+  var SECTION_RENDERERS = { work:renderWork, services:renderServices, prints:renderPrints, about:renderAbout, contact:renderContact };
+
+  function renderPage(){
+    var html = renderHero();
+    var order = (data.order || []).filter(function(k){ return SECTION_RENDERERS[k]; });
+    Object.keys(SECTION_RENDERERS).forEach(function(k){ if(order.indexOf(k) < 0) order.push(k); });
+    order.forEach(function(k){ if(data.visibility[k]) html += SECTION_RENDERERS[k](); });
+
+    $("#app").innerHTML = html;
+    $("#brandName").textContent = data.brand.name;
+    $("#brandTag").textContent = data.brand.tagline;
+    $("#footCopy").textContent = data.footer.copyright;
+    $("#footLinks").innerHTML = data.footer.links.map(function(l){
+      return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
+    }).join("");
+    renderNav();
+    applyColors();
+    applyFonts();
+  }
+
+  function buildFormHTML(){
+    var out = "", i = 0;
+    function fieldHTML(f, idx){
+      var id = "f" + idx, req = f.required ? " required" : "";
+      var opts = (f.options || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+      var label = '<label for="' + id + '">' + esc(f.label) + '</label>';
+      if(f.type === "textarea"){
+        return '<div class="field">' + label + '<textarea id="' + id + '" data-label="' + esc(f.label) + '" placeholder="Lorem ipsum dolor sit amet."' + req + '></textarea></div>';
+      }
+      if(f.type === "select"){
+        return '<div class="field">' + label + '<select id="' + id + '" data-label="' + esc(f.label) + '"' + req + '>' +
+          (opts.length ? opts : ["Option"]).map(function(o){ return '<option>' + esc(o) + '</option>'; }).join("") + '</select></div>';
+      }
+      var ph = f.type === "email" ? "lorem@ipsum.com" : (f.type === "date" ? "" : "Lorem ipsum");
+      return '<div class="field">' + label + '<input id="' + id + '" type="' + esc(f.type || "text") + '" data-label="' + esc(f.label) + '" placeholder="' + esc(ph) + '"' + req + '></div>';
+    }
+    var fields = (data.form && data.form.fields) || [];
+    while(i < fields.length){
+      var f = fields[i];
+      if(f.half){
+        var pair = [f];
+        if(i+1 < fields.length && fields[i+1].half) pair.push(fields[i+1]);
+        out += '<div class="form-row">' + pair.map(function(pf, idx){ return fieldHTML(pf, i + idx); }).join("") + '</div>';
+        i += pair.length;
+      } else {
+        out += fieldHTML(f, i); i++;
+      }
+    }
+    return out || '<p class="form-note">No form fields yet.</p>';
+  }
+
+  /* ---------- events ---------- */
+  var lightbox = $("#lightbox");
+  function openLightbox(fig){
+    var plate = $(".plate", fig), cap = $("figcaption", fig), img = $("img", plate);
+    var lb = $("#lbPlate");
+    lb.className = "plate " + (plate.classList.contains("square") ? "square" : (plate.classList.contains("portrait") ? "portrait" : "landscape"));
+    $$("img,.wm", lb).forEach(function(n){ n.remove(); });
+    if(img){ var ni = img.cloneNode(true); ni.removeAttribute("style"); lb.appendChild(ni); }
+    if($(".wm", plate)){
+      var wm = document.createElement("span"); wm.className = "wm"; wm.textContent = data.brand.name || "Still Werx"; lb.appendChild(wm);
+    }
+    $("#lbTitle").textContent = cap ? $("b", cap).textContent : "";
+    $("#lbMeta").textContent = cap ? cap.lastElementChild.textContent : "";
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  $("#lbClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener("click", function(e){
+    var fbtn = e.target.closest(".filters button");
+    if(fbtn){
+      currentFilter = fbtn.dataset.filter;
+      $$(".filters button").forEach(function(b){ b.setAttribute("aria-pressed", String(b === fbtn)); });
+      $$(".shot").forEach(function(s){ s.classList.toggle("hidden", currentFilter !== "all" && s.dataset.cat !== currentFilter); });
+      return;
+    }
+    var shot = e.target.closest(".shot");
+    if(shot){ openLightbox(shot); return; }
+
+    var buy = e.target.closest(".buy");
+    if(buy){
+      var card = buy.closest(".print");
+      var title = buy.dataset.print + " (" + card.querySelector(".price").textContent + ")";
+      var sel = $("#contactForm select");
+      if(sel){
+        var opt = Array.prototype.slice.call(sel.options).filter(function(o){ return /print/i.test(o.textContent); })[0];
+        if(opt) sel.value = opt.value;
+      }
+      var msg = $("#contactForm textarea");
+      if(msg) msg.value = "I would like to purchase: " + title + ". Shipping details:";
+      var contact = $("#contact");
+      if(contact) contact.scrollIntoView({ behavior:"smooth" });
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeLightbox();
+    if((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("shot")){
+      e.preventDefault(); openLightbox(e.target);
+    }
+  });
+
+  document.addEventListener("submit", function(e){
+    if(e.target.id !== "contactForm") return;
+    e.preventDefault();
+    var form = e.target, lines = [], missing = false;
+    $$("[data-label]", form).forEach(function(el){
+      var val = (el.value || "").trim();
+      if(el.hasAttribute("required") && !val) missing = true;
+      if(val) lines.push(el.dataset.label + ": " + val);
+    });
+    var note = $("#formNote");
+    if(missing){ note.textContent = "Please fill in the required fields."; return; }
+    var subject = "Enquiry — " + (data.brand.name || "Still Werx") + " Film Photography";
+    window.location.href = "mailto:" + data.contact.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    note.textContent = "Opening your email app… If nothing happens, email " + data.contact.email + " directly.";
+  });
+
+  $("#menuBtn").addEventListener("click", function(){
+    var open = $("#navLinks").classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
+  $("#navLinks").addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ this.classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false"); }
+  });
+
+  /* ---------- image protection (deterrents) ---------- */
+  document.addEventListener("contextmenu", function(e){
+    if(e.target.closest(".plate") || e.target.tagName === "IMG") e.preventDefault();
+  }, true);
+  document.addEventListener("dragstart", function(e){
+    if(e.target.tagName === "IMG" || e.target.closest("img")) e.preventDefault();
+  }, true);
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase(), block = false;
+    if(e.ctrlKey && (k === "s" || k === "u" || k === "p")) block = true;
+    if(e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c")) block = true;
+    if(k === "f12") block = true;
+    if(block) e.preventDefault();
+  }, true);
+  document.addEventListener("copy", function(e){
+    if(window.getSelection && String(window.getSelection()).length && e.target.closest && e.target.closest(".plate")) e.preventDefault();
+  }, true);
+
+  /* ---------- local preview hook ----------
+     admin.html posts a draft here so you can see edits live without
+     deploying. Same-page only; visitors cannot use it to change
+     anything that is stored. */
+  window.addEventListener("message", function(e){
+    if(!e.data || e.data.type !== "sw-preview" || !e.data.data) return;
+    data = e.data.data;
+    renderPage();
+  });
+
+  /* ---------- boot ---------- */
+  function boot(){
+    renderPage();
+    fetch("content.json", { cache:"no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(json){
+        if(json && json.brand && json.hero){
+          data = json;
+          renderPage();
+        }
+      })
+      .catch(function(){ /* no content.json — use the CONTENT baked above */ });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
